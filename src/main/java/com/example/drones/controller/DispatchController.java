@@ -1,7 +1,9 @@
 package com.example.drones.controller;
 
 import com.example.drones.entity.Drone;
+import com.example.drones.entity.Medication;
 import com.example.drones.repository.DroneRepository;
+import com.example.drones.repository.MedicationRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -11,6 +13,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
 
 /**
  * author by @Ahmed Adel
@@ -24,15 +28,40 @@ public class DispatchController {
     @Autowired
     DroneRepository droneRepository;
 
+    @Autowired
+    MedicationRepository medicationRepository;
+
     @Operation(summary = "The specific communicaiton with the drone", description = "", tags = { "Dispatch" })
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "success"),
             @ApiResponse(responseCode = "500", description = "Error in saving")
     })
     @RequestMapping(value = "/test", method = RequestMethod.POST)
-    private ResponseEntity<Drone> test(@RequestBody Drone drone) {
+    private ResponseEntity<Drone> test(@Valid @RequestBody Drone drone) {
+        Drone output = new Drone();
+        try {
+            output = droneRepository.save(drone);
+        }
+        catch (Exception ex){
+            log.error("ex: "+ex);
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(output);
+    }
 
-        drone = droneRepository.save(drone);
-        return ResponseEntity.status(HttpStatus.OK).body(drone);
+    @Operation(summary = "The specific communicaiton with the drone", description = "", tags = { "Dispatch" })
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "success"),
+            @ApiResponse(responseCode = "500", description = "Error in saving")
+    })
+    @RequestMapping(value = "/test1", method = RequestMethod.POST)
+    private ResponseEntity<Medication> test1(@Valid @RequestBody Medication medication) {
+        Medication output = new Medication();
+        try {
+            output = medicationRepository.save(medication);
+        }
+        catch (Exception ex){
+            log.error("ex: "+ex);
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(output);
     }
 }

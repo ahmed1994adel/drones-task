@@ -13,14 +13,18 @@ public class Medication {
     @GeneratedValue
     private Integer id;
 
+    @NotNull(message = "name required")
     @Pattern(regexp = "^[a-zA-Z0-9_-]*$",message = "name contain only letters, numbers, -, _")
     private String name;
 
+    @NotNull(message = "weight required")
     private double weight;
 
+    @NotNull(message = "code required")
     @Pattern(regexp = "^[A-Z0-9_]*$",message = "name contain only upper case letters, numbers, _")
     private String code;
 
+    @NotNull(message = "image path is required")
     private String image;
 
 //- name (allowed only letters, numbers, ‘-‘, ‘_’);

@@ -15,15 +15,22 @@ public class Drone{
     private Integer id;
 
     @Size(max = 100,message = "Max is 100 char")
+    @NotNull(message = "serial number required")
     private String serialNumber;
 
+    @NotNull(message = "model required")
+    @Pattern(regexp="^(Lightweight|Middleweight|Cruiserweight|Heavyweight)$",message="invalid model type")
     private String model;
 
     @Max(value=500,message = "Max is 500gr")
+    @NotNull(message = "weight required")
     private double weight;
 
+    @NotNull(message = "battery required")
     private float battery;
 
+    @NotNull(message = "state required")
+    @Pattern(regexp="^(IDLE|LOADING|LOADED|DELIVERING|DELIVERED|RETURNING)$",message="invalid state type")
     private String state;
 
 //- serial number (100 characters max);
@@ -33,3 +40,7 @@ public class Drone{
 //- state (IDLE, LOADING, LOADED, DELIVERING, DELIVERED, RETURNING).
 
 }
+
+
+
+
