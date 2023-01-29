@@ -4,6 +4,7 @@ import lombok.Data;
 
 import javax.persistence.*;
 import javax.validation.constraints.*;
+import java.util.List;
 
 
 @Data
@@ -39,6 +40,9 @@ public class Drone{
 //- battery capacity (percentage);
 //- state (IDLE, LOADING, LOADED, DELIVERING, DELIVERED, RETURNING).
 
+    @OneToMany(mappedBy="drone")
+    @Transient
+    private List<Medication> medications;
 }
 
 

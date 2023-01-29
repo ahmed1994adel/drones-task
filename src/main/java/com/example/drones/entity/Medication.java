@@ -32,4 +32,9 @@ public class Medication {
 //- code (allowed only upper case letters, underscore and numbers);
 //- image (picture of the medication case).
 
+    @ManyToOne
+    @JoinColumn(name="drone_id", nullable=true)
+    @Transient
+    private Drone drone;
+
 }
