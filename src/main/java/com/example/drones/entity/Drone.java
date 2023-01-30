@@ -29,6 +29,8 @@ public class Drone{
     private double weight;
 
     @NotNull(message = "battery required")
+    @Max(value=100,message = "Max is 100%")
+    @Min(value=0,message = "Max is 0%")
     private float battery;
 
     @NotNull(message = "state required")

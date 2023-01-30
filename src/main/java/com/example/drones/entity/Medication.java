@@ -23,7 +23,7 @@ public class Medication {
     private double weight;
 
     @NotNull(message = "code required")
-    @Pattern(regexp = "^[A-Z0-9_]*$",message = "name contain only upper case letters, numbers, _")
+    @Pattern(regexp = "^[A-Z0-9_]*$",message = "code contain only upper case letters, numbers, _")
     private String code;
 
     @NotNull(message = "image path is required")

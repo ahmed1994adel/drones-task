@@ -49,7 +49,7 @@ public class MedicationServiceImpl implements MedicationService {
                 else {
                     medication.setDrone(drone.get());
                     Medication output =medicationRepository.save(medication);
-                    response = new Response("sussess",201,output);
+                    response = new Response("success",201,output);
                     return response;
                 }
             }
@@ -62,7 +62,7 @@ public class MedicationServiceImpl implements MedicationService {
                 else {
                     medication.setDrone(drone.get());
                     Medication output =medicationRepository.save(medication);
-                    response = new Response("sussess",201,output);
+                    response = new Response("success",201,output);
                     return response;
                 }
 
@@ -80,7 +80,6 @@ public class MedicationServiceImpl implements MedicationService {
         Optional<Drone> drone = droneRepository.findById(droneId);
         if(drone.isPresent())
         {
-            log.info(drone.get().getMedications().size()+"    ss");
             medications = drone.get().getMedications();
         }
 
