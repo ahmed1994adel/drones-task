@@ -2,6 +2,8 @@ package com.example.drones.entity;
 
 import javax.persistence.*;
 import javax.validation.constraints.*;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 @Data
@@ -34,7 +36,7 @@ public class Medication {
 
     @ManyToOne
     @JoinColumn(name="drone_id", nullable=true)
-    @Transient
+    @JsonIgnore
     private Drone drone;
 
 }

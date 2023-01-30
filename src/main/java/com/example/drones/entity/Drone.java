@@ -1,5 +1,6 @@
 package com.example.drones.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import javax.persistence.*;
@@ -41,7 +42,7 @@ public class Drone{
 //- state (IDLE, LOADING, LOADED, DELIVERING, DELIVERED, RETURNING).
 
     @OneToMany(mappedBy="drone")
-    @Transient
+    @JsonIgnore
     private List<Medication> medications;
 }
 

@@ -1,9 +1,11 @@
 package com.example.drones.controller;
 
+import com.example.drones.dto.Response;
 import com.example.drones.entity.Drone;
 import com.example.drones.entity.Medication;
 import com.example.drones.repository.DroneRepository;
 import com.example.drones.repository.MedicationRepository;
+import com.example.drones.service.MedicationService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -23,34 +25,51 @@ import java.util.List;
  */
 @Slf4j
 @RestController
-@RequestMapping(path = {"api/v1/dispatch"})
-@Tag(name = "Dispatch", description = "Config API's")
-public class DispatchController {
+@RequestMapping(path = {"api/v1/medication"})
+@Tag(name = "Medication", description = "Medication API's")
+public class MedicationController {
 
     @Autowired
-    DroneRepository droneRepository;
+    MedicationService medicationService;
 
-    @Autowired
-    MedicationRepository medicationRepository;
 
-    @Operation(summary = "The specific communicaiton with the drone", description = "", tags = { "Dispatch" })
+    @Operation(summary = "Config medication with the drone", description = "", tags = { "Medication" })
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "success"),
             @ApiResponse(responseCode = "500", description = "Error in saving")
     })
-    @RequestMapping(value = "/test", method = RequestMethod.POST)
-    private ResponseEntity<Drone> test(@Valid @RequestBody Drone drone) {
-        Drone output = new Drone();
-        try {
-            output = droneRepository.save(drone);
+    @RequestMapping(value = "/load/{droneId}", method = RequestMethod.POST)
+    private ResponseEntity<Response<Medication>> load(@Valid @RequestBody Medication medication,
+                                                      @PathVariable Integer droneId) {
+        Response response = new Response<>();
+        response = medicationService.loadMedicationItems(droneId,medication);
+
+        if(response.getStatus_code() == 201){
+            return ResponseEntity.status(HttpStatus.CREATED).body(response);
         }
-        catch (Exception ex){
-            log.error("ex: "+ex);
+        else {
+            return ResponseEntity.status(response.getStatus_code()).body(response);
         }
-        return ResponseEntity.status(HttpStatus.OK).body(output);
+
     }
 
-    @Operation(summary = "The specific communicaiton with the drone", description = "", tags = { "Dispatch" })
+    @Operation(summary = "List medication of drone", description = "", tags = { "Medication" })
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "success"),
+            @ApiResponse(responseCode = "500", description = "Error in saving")
+    })
+    @RequestMapping(value = "/list/{droneId}", method = RequestMethod.GET)
+    private ResponseEntity<Response<List<Medication>>> list(@PathVariable Integer droneId) {
+
+        List<Medication> medications = medicationService.droneMedications(droneId);
+
+        Response response = new Response<>();
+        response = new Response("success",HttpStatus.OK.value(),medications);
+        return ResponseEntity.status(response.getStatus_code()).body(response);
+
+    }
+
+    /*@Operation(summary = "The specific communicaiton with the drone", description = "", tags = { "Dispatch" })
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "success"),
             @ApiResponse(responseCode = "500", description = "Error in saving")
@@ -114,5 +133,5 @@ public class DispatchController {
             log.error("ex: "+ex);
         }
         return ResponseEntity.status(HttpStatus.OK).body(output);
-    }
+    }*/
 }
